@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumes - petal & pearl </title>
+      <link rel="icon" href="images/icons/icon.png" type="image/png">
+   <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page-background">
+ 
+  
+    <!--Header mn file el components-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" rel="stylesheet" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<link rel="stylesheet" href="css/styles.css" />
+
+<header class="header">
+  <div class="header-icons">
+    <button class="menu-button" id="menuToggle">☰</button>
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/icons/logo.png" alt=" Logo" />
+      </a>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <div class="row">
+      <input type="text" id="input-box" placeholder="Search products, brands..." autocomplete="off" />
+      <button id="search-button">
+        <img src="images/icons/search-icon-png-5.png" alt="Search" />
+      </button>
+    </div>
+    <div class="result-box" id="result-box">
+      <ul id="suggestions-list"></ul>
+    </div>
+  </div>
+
+  <div class="icons">
+    
+      <a href="backend-content.html" onclick="document.getElementById('loginOverlay').style.display = 'flex'; return false;">
+        <img src="images/icons/image_processing20220801-17461-1xx7wx4.png" alt="Wishlist" title="favourites" />
+      </a>
+    
+    
+
+    <a href="cart.html" target="_self">
+      <img src="images/icons/shopping-cart-icon-transparent-25.png" alt="Cart" title="cart" />
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    
+      <a href="javascript:void(0)" onclick="document.getElementById(\'loginOverlay\').style.display=\'flex\'; return false;">
+        <i class="fa-regular fa-user" style="font-size: 24px; color: #000"></i>
+      </a>
+      
+      
+  </div>
+</header>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="container" id="container">
+    <div class="form-container signin-container">
+      <form id="signInForm">
+        <h1>Login</h1>
+        <div class="input-box">
+          <input type="email" id="loginEmail" name="email" placeholder="Email" />
+          <i class="bx bxs-user"></i>
+        </div>
+        <div class="input-box">
+          <input type="password" id="loginPassword" name="password" placeholder="Password" />
+          <i class="bx bxs-lock-alt"></i>
+          <i class="bx bx-hide" id="loginTogglePassword" style="
+              position: absolute;
+              right: 50px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+            "></i>
+        </div>
+        <div class="forgot-link">
+          <a href="forgetpasswordpage.html">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <div style="text-align: center; margin: 20px 0 5px 0;">
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+            <span style="display: inline-block; margin: 0 10px; font-size: 18px; font-weight: 600; color: #333;">or</span>
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+        </div>
+        <div class="social-icons">
+          <a href="backend-content.html" id="googleSignInBtn"><i class="bx bxl-google"></i> Continue with Google</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="form-container signup-container">
+      <form id="registerForm">
+        <input type="hidden" name="formType" value="register" />
+        <h1>Registration</h1>
+        <div class="input-box">
+          <input type="text" id="registerUsername" name="registerUsername" placeholder="Username" />
+          <i class="bx bxs-user"></i>
+        </div>
+        <div class="input-box">
+          <input type="email" id="registerEmail" name="registerEmail" placeholder="Email" />
+          <i class="bx bxs-envelope"></i>
+        </div>
+        <div class="input-box">
+          <input type="password" id="registerPassword" name="registerPassword" placeholder="Password" />
+          <i class="bx bxs-lock-alt"></i>
+          <i class="bx bx-hide" id="registerTogglePassword" style="
+              position: absolute;
+              right: 50px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+            "></i>
+        </div>
+        <button type="submit" class="btn">Register</button>
+        <div style="text-align: center; margin: 20px 0 5px 0;">
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+            <span style="display: inline-block; margin: 0 10px; font-size: 18px; font-weight: 600; color: #333;">or</span>
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+        </div>
+        <div class="social-icons">
+          <a href="backend-content.html" id="googleSignUpBtn"><i class="bx bxl-google"></i> Continue with Google</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="toggle-container">
+      <div class="toggle-panel toggle-left">
+        <h1>Hello, Welcome!</h1>
+        <p>Don't have an account?</p>
+        <button class="btn" id="register">Register</button>
+      </div>
+
+      <div class="toggle-panel toggle-right">
+        <h1>Welcome Back!</h1>
+        <p>Already have an account?</p>
+        <button class="btn" id="login">Login</button>
+      </div>
+    </div>
+
+    <span class="close-overlay" id="closeOverlay">&times;</span>
+  </div>
+</div>
+
+<!-- Promo Bar -->
+<div class="promo-bar">
+  <div class="promo-content">
+    <div class="promo-text">
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     
+    </div>
+    <div class="promo-text">
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      
+
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar and Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<nav class="sidebar" id="sidebar">
+  <h2>SHOP BY CATEGORY</h2>
+  <a href="bathandbody.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/1.png" alt="bath&body" />
+      </div>
+      <span class="sidebar-category-label">Bath & Body</span>
+    </div>
+  </a>
+
+  <a href="makeup.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/11.png" alt="makeup" />
+      </div>
+      <span class="sidebar-category-label">Makeup</span>
+    </div>
+  </a>
+
+  <a href="perfumes.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/perfume.png" alt="perfumes" />
+      </div>
+      <span class="sidebar-category-label">Perfumes</span>
+    </div>
+  </a>
+
+  <a href="skincare.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/skincare.png" alt="skin care" />
+      </div>
+      <span class="sidebar-category-label">Skin Care</span>
+    </div>
+  </a>
+
+  <a href="hair.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/hair.png" alt="haircare" />
+      </div>
+      <span class="sidebar-category-label">Hair Care</span>
+    </div>
+  </a>
+
+  <a href="forhim.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/man.png" alt="men" />
+      </div>
+      <span class="sidebar-category-label">For Him</span>
+    </div>
+  </a>
+
+  <a href="onsale.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/sale2.png" alt="on Sale" />
+      </div>
+      <span class="sidebar-category-label">On Sale</span>
+    </div>
+  </a>
+</nav>
+
+<script type="module">
+  import showFunToast from "js/toast.js";
+
+  // Function to update cart count
+  async function updateCartCount() {
+    try {
+      const response = await fetch('/api/cart/items', {
+        credentials: 'include'
+      });
+      if (!response.ok) throw new Error('Failed to fetch cart items');
+      const cartItems = await response.json();
+      
+      // Calculate total count by summing quantities from all items in all carts
+      const totalCount = cartItems.reduce((acc, cart) => {
+        if (!cart || !Array.isArray(cart.items)) return acc;
+        return acc + cart.items.reduce((sum, item) => {
+          return sum + (Number(item.quantity) || 0);
+        }, 0);
+      }, 0);
+      
+      const cartCountElement = document.getElementById('cartCount');
+      if (cartCountElement) {
+        cartCountElement.textContent = totalCount.toString();
+      }
+    } catch (error) {
+      console.error('Error updating cart count:', error);
+      const cartCountElement = document.getElementById('cartCount');
+      if (cartCountElement) {
+        cartCountElement.textContent = '0';
+      }
+    }
+  }
+
+  // Initialize cart count when page loads
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+
+  // Update cart count every 5 seconds to keep it in sync
+  setInterval(updateCartCount, 5000);
+
+  //login functions
+  document.addEventListener("DOMContentLoaded", function () {
+    // Get DOM elements
+    const loginOverlay = document.getElementById("loginOverlay");
+    const container = document.getElementById("container");
+    const registerBtn = document.getElementById("register");
+    const loginBtn = document.getElementById("login");
+    const loginForm = document.getElementById("signInForm");
+    const registerForm = document.getElementById("registerForm");
+    const closeOverlayBtn = document.getElementById("closeOverlay");
+    
+    if (closeOverlayBtn) {
+      closeOverlayBtn.addEventListener("click", function () {
+        if (loginOverlay) loginOverlay.style.display = "none";
+      });
+    }
+    if (loginOverlay) {
+      loginOverlay.addEventListener("click", function (e) {
+        if (e.target === loginOverlay) {
+          loginOverlay.style.display = "none";
+        }
+      });
+    }
+
+    // Check URL parameters for showLogin
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("showLogin") === "true") {
+      loginOverlay.style.display = "flex";
+      // Remove the parameter from URL without refreshing
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    if (urlParams.get("authError") === "true") {
+      loginOverlay.style.display = "flex";
+      showFunToast("You need to login first!", "error");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // Get login icon from header - check if it exists first
+    const profileLink = document.querySelector('.icons a[href="index.html"]');
+
+    // Only proceed if elements exist (not all pages may have the login overlay)
+    if (!loginOverlay || !profileLink) {
+      return; // Exit if essential elements don't exist on this page
+    }
+
+    // Create toast notification element
+    const toastNotification = document.createElement("div");
+    toastNotification.className = "toast-notification";
+    document.body.appendChild(toastNotification);
+
+    // Show toast function
+    function showToast(message) {
+      toastNotification.textContent = message;
+      toastNotification.classList.add("show");
+      setTimeout(function () {
+        toastNotification.classList.remove("show");
+      }, 3000);
+    }
+
+    // Show login overlay when profile icon is clicked
+    profileLink.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const isLoggedIn = localStorage.getItem("loggedIn") === "true";
+      const userRole = localStorage.getItem("userRole");
+
+      if (isLoggedIn) {
+        if (userRole === "admin") {
+          window.location.href = "dashboard";
+        } else {
+          window.location.href = "profiledashboard";
+        }
+      } else {
+        loginOverlay.style.display = "flex";
+      }
+    });
+
+    // Close overlay when X is clicked
+    
+
+    // Close overlay when clicking outside the form
+    loginOverlay.addEventListener("click", function (e) {
+      if (e.target === loginOverlay) {
+        loginOverlay.style.display = "none";
+      }
+    });
+
+    // Toggle between login and registration forms
+    if (registerBtn) {
+      registerBtn.addEventListener("click", function () {
+        container.classList.add("active");
+      });
+    }
+
+    if (loginBtn) {
+      loginBtn.addEventListener("click", function () {
+        container.classList.remove("active");
+      });
+    }
+
+    // Password toggle functionality
+    const loginTogglePassword = document.getElementById("loginTogglePassword");
+    const registerTogglePassword = document.getElementById(
+      "registerTogglePassword"
+    );
+    const loginPassword = document.getElementById("loginPassword");
+    const registerPassword = document.getElementById("registerPassword");
+
+    // Toggle login password visibility
+    if (loginTogglePassword && loginPassword) {
+      loginTogglePassword.addEventListener("click", function () {
+        const type =
+          loginPassword.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        loginPassword.setAttribute("type", type);
+        this.classList.toggle("bx-hide");
+        this.classList.toggle("bx-show");
+      });
+    }
+
+    // Toggle register password visibility
+    if (registerTogglePassword && registerPassword) {
+      registerTogglePassword.addEventListener("click", function () {
+        const type =
+          registerPassword.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        registerPassword.setAttribute("type", type);
+        this.classList.toggle("bx-hide");
+        this.classList.toggle("bx-show");
+      });
+    }
+
+    // Email validation function
+    function validateEmail(email) {
+      return /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email);
+    }
+
+    // Login form submission
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      // Validation
+      if (!email || !validateEmail(email)) {
+        showFunToast("📧 Please enter a valid email address.", "red");
+        return;
+      }
+
+      if (!password || password.length < 6) {
+        showFunToast(
+          "🔒 Please enter a valid password (6+ characters).",
+          "red"
+        );
+        return;
+      }
+
+      const formData = {
+        email,
+        password,
+      };
+
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showFunToast(data.message || "✅ Signed in successfully!", "#651826");
+          setTimeout(() => {
+            if (data.user.role === "admin") {
+              window.location.href = `/dashboard/${data.user.id}`;
+            } else {
+              window.location.href = `/`;
+            }
+          }, 1000);
+        } else {
+          showFunToast(data.message || "❗ Invalid email or password.", "red");
+        }
+      } catch (error) {
+        showFunToast(error.message || "❗ Something went wrong.", "red");
+      }
+    });
+
+    // Register form submission
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("registerUsername").value.trim();
+      const email = document.getElementById("registerEmail").value.trim();
+      const password = document.getElementById("registerPassword").value;
+
+      // Validation checks
+      if (name === "") {
+        showFunToast("❗ Please enter your username.", "red");
+        return;
+      }
+      if (name.length < 3) {
+        showFunToast("👶 Too tiny! Username needs 3+ characters.", "red");
+        return;
+      }
+      if (name.length > 50) {
+        showFunToast(
+          "📏 Whoa! Username's way too long. Keep it under 50 characters!",
+          "red"
+        );
+        return;
+      }
+      if (email === "" || !validateEmail(email)) {
+        showFunToast("📧 Please enter a valid email address.", "red");
+        return;
+      }
+      if (password.length < 6) {
+        showFunToast("🔒 Password must be at least 6 characters long.", "red");
+        return;
+      }
+
+      const formData = {
+        name,
+        email,
+        password,
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/auth/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showFunToast(data.message || "✅ Registration successful! Please check your email for verification code.", "#651826");
+          // Store userId in localStorage for verification page
+          localStorage.setItem('pendingVerificationUserId', data.userId);
+          setTimeout(() => {
+            window.location.href = "/verificationcode?type=registration";
+          }, 1000);
+        } else {
+          showFunToast(data.message || "❗ An error occurred.", "red");
+        }
+      } catch (error) {
+        showFunToast(error.message || "❗ An error occurred.", "red");
+      }
+    });
+  });
+
+  // Search functionality
+  const inputBox = document.getElementById("input-box");
+  const resultBox = document.getElementById("result-box");
+  const suggestionsList = document.getElementById("suggestions-list");
+  const searchButton = document.getElementById("search-button");
+  
+  let searchTimeout;
+  let currentSearchResults = [];
+
+  async function performSearch(query) {
+    if (!query.trim()) {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/products/search?query=${encodeURIComponent(query)}`);
+      const results = await response.json();
+
+      currentSearchResults = results;
+      displaySearchResults(results);
+    } catch (error) {
+      console.error('Search error:', error);
+      showFunToast('Error performing search', 'error');
+    }
+  }
+
+  function displaySearchResults(results) {
+    suggestionsList.innerHTML = '';
+    
+    if (results.length === 0) {
+      suggestionsList.innerHTML = '<li class="no-results">No results found</li>';
+      resultBox.style.display = "block";
+      return;
+    }
+
+    results.forEach(result => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div class="search-result-item">
+          <img src="${result.image}" alt="${result.name}" class="search-result-image">
+          <div class="search-result-info">
+            <div class="search-result-name">${result.name}</div>
+            <div class="search-result-brand">${result.brand}</div>
+            <div class="search-result-price">EGP ${result.price}</div>
+          </div>
+        </div>
+      `;
+      
+      li.addEventListener('click', () => {
+        window.location.href = `/productpage?id=${result.id}`;
+      });
+      
+      suggestionsList.appendChild(li);
+    });
+
+    resultBox.style.display = "block";
+  }
+
+  inputBox.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    const query = e.target.value.trim();
+    
+    if (query.length >= 2) {
+      searchTimeout = setTimeout(() => {
+        performSearch(query);
+      }, 300);
+    } else {
+      resultBox.style.display = "none";
+    }
+  });
+
+  searchButton.addEventListener('click', () => {
+    const query = inputBox.value.trim();
+    if (query) {
+      performSearch(query);
+    }
+  });
+
+  inputBox.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      const query = inputBox.value.trim();
+      if (query) {
+        performSearch(query);
+      }
+    }
+  });
+
+  // Close search results when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-bar')) {
+      resultBox.style.display = "none";
+    }
+  });
+
+
+// Google Sign In
+document.getElementById("googleSignInBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.location.href = "/api/auth/google";
+});
+document.getElementById("googleSignUpBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.location.href = "/api/auth/google";
+});
+
+</script>
+
+<style>
+  .search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+  }
+.search-bar button img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+  .promo-bar {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: #D8C5B8;
+    color: #651826;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .promo-content {
+    display: inline-flex;
+    animation: scroll 30s linear infinite;
+  }
+
+  .promo-text {
+    display: inline-block;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .result-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 8px;
+    z-index: 1000;
+    display: none;
+  }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .search-result-item:hover {
+    background-color: #F7F1ED;
+  }
+
+  .search-result-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 4px;
+    margin-right: 12px;
+    padding: 5px;
+  }
+
+  .search-result-info {
+    flex: 1;
+  }
+
+  .search-result-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .search-result-brand {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+
+  .search-result-price {
+    font-weight: 600;
+    color: #651826;
+  }
+
+  .no-results {
+    padding: 16px;
+    text-align: center;
+    color: #666;
+  }
+
+  #suggestions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  #suggestions-list li {
+    border-bottom: 1px solid #eee;
+  }
+
+  #suggestions-list li:last-child {
+    border-bottom: none;
+  }
+
+  .admin-dashboard-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  .icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .icons img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #651826;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+</style>
+    
+    <!-- main content -->
+     <div class="main-body">
+        <div class="banner">
+            <img src="images/banners/btm-homepage-img.webp" alt="Skincare Banner" class="banner-image" >
+            <div class="banner-content">
+                <h1>Discover Our Unique skincare Collection</h1>
+                <p>Explore our range of skincare products designed to elevate your skin, offering unique skincare products that captivate and inspire confidence, sophistication, and allure .</p>
+                
+            </div>
+        </div>
+      
+    <div class="products-container">
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Men</h2>
+                <div class="see-more-container">
+                     <a href="seemore.html" class="see-more-link">See More</a>
+                </div>
+                
+                    <button onclick="scrollCarousel('His-carousel', -300)" class="scroll-arrow left-arrow"><img src="images/icons/32213.png" alt="Left Arrow"></button>
+                    <button onclick="scrollCarousel('His-carousel', 300)" class="scroll-arrow right-arrow" ><img src="images/icons/arrow.png" alt="Right Arrow"></button>
+                
+            </div>
+            <div id="His-carousel" class="product-carousel">
+                <!-- Dynamically populated products will go here -->
+            </div>
+            
+        </section>
+    </div>
+    <section class="article-section">
+        <div class="article-grid">
+            <div class="article-card">
+                <img src="images/perfumes/Luxury_Fragrance_Collection_Product_on_Background_Group_Global_Print_and_Online_Use_Expiry_Oct_2022.webp" alt="foundation shade guide">
+                <div class="article-content">
+                    <h3>There Are A Huge Variety Of Perfumes To Choose From</h3>
+                    <p>Discover the step-by-step guide to find the perfect scent that works for your personality.</p>
+                    <a href="https://dermnetnz.org/topics/fragrances-and-perfumes" class="article-link">Read More</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <img src="images/perfumes/does-perfume-expire-hero-mudc-042820.webp" alt="base Guide">
+                <div class="article-content">
+                    <h3>What Is The Best Way To Apply Perfume?</h3>
+                    <p> Check the Game changer 10 tips that gives you the perfect perfume application.</p>
+                    <a href="https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/perfume" class="article-link">Read More</a>
+                </div>
+            </div>
+            <div class="article-card">
+                <img src="images/perfumes/Second_Slide_7857642a-74cd-4535-8147-2a4c2a089640.webp" alt="makeup order">
+                <div class="article-content">
+                    <h3> Perfume notes Are A Fundamental Concept</h3>
+                    <p>Perfumes are structured like a pyramid These layers are called "notes": top notes, heart notes, and base notes.
+                        
+                        </p>
+                    <a href="file:///C:/Users/hossa/OneDrive/Desktop/Three%20reasons%20strong%20perfumes%20give%20you%20a%20headache.html" class="article-link">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+  
+    <div class="products-container">
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Women</h2>
+                <div class="see-more-container">
+                      <a href="seemore.html" class="see-more-link">See More</a>
+                </div>
+                <button onclick="scrollCarousel('Hers-carousel', -300)" class="scroll-arrow left-arrow"><img src="images/icons/32213.png" alt="Left Arrow"></button>
+                <button onclick="scrollCarousel('Hers-carousel', 300)" class="scroll-arrow right-arrow" ><img src="images/icons/arrow.png" alt="Right Arrow"></button>
+            </div>
+            <div id="Hers-carousel" class="product-carousel">
+                <!-- Dynamically populated products will go here -->
+            </div>
+        </section>
+    </div>
+    <section class="tips-section">
+        
+        
+        <div class="tips-container">
+            <!-- Tip 1: Large feature tip with background image -->
+            <div class="tip-feature">
+                <div class="tip-feature-content">
+                    
+                    <h3>How To Find Your Signature Scent</h3>
+                    <p>When choosing fragrances, consider your personal scent preferences, such as floral, woody, or citrusy notes. Take into account the occasion and season, as lighter scents work well for daily wear and warmer weather, while richer scents are better for evenings and cooler seasons.</p>
+                    <a href="https://www.lancome.ca/en/beauty-magazine-how-to-choose-the-right-perfume/beauty-magazine-how-to-choose-the-right-perfume.html" class="tip-link">Learn the perfect scent for you</a>
+                </div>
+                <div class="tip-feature-image" style="background-image: url('images/perfumes/Screenshot\ 2025-04-07\ 042227.png')"></div>
+            </div>
+        
+        </div>
+    </section>
+ 
+    <!-- Start a new products container for blusher - not nested inside the concealer section -->
+    <div class="products-container">
+        <section class="category-section">
+            <div class="category-header">
+                <h2>Unisex</h2>
+                <div class="see-more-container">
+                       <a href="seemore.html" class="see-more-link">See More</a>
+                </div>
+                <button onclick="scrollCarousel('Unisex-carousel', -300)" class="scroll-arrow left-arrow"><img src="images/icons/32213.png" alt="Left Arrow"></button>
+                <button onclick="scrollCarousel('Unisex-carousel', 300)" class="scroll-arrow right-arrow" ><img src="images/icons/arrow.png" alt="Right Arrow"></button>
+            </div>
+            <div id="Unisex-carousel" class="product-carousel">
+                <!-- Dynamically populated products will go here -->
+            </div>
+        </section>
+    </div>
+   
+    
+
+    
+   
+
+
+     
+<!--Footer mn el components-->
+<footer>
+    <link rel="stylesheet" href="css/styles.css">
+    <div class="footer-container">
+        <h2></h2>
+
+        <div class="footer-layout">
+            <!-- Left side: Feature boxes -->
+            <div class="footer-left" style="text-align: left;">
+                <div class="feature-grid">
+                    <!-- Feature 1: Egypt Deliveries -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/worldwide_1_1.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Egypt Deliveries</div>
+                            <div class="feature-text">Free and fast shipping for orders above EGP 6,940.00.</div>
+                            <a href="helpcenter.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Customer Care -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/customer_2.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Customer Care</div>
+                            <div class="feature-text">A team of pharmacists and beauty experts offers you guidance via
+                                website, blog, email and social media.</div>
+                            <a href="helpcenter.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Customer Reviews -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/star_2.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Careers</div>
+                            <div class="feature-text">It's all about people. At petal & pearl, we value people above bureaucracy.</div>
+                            <a href="careers.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Genuine Products -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/genuine_1.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">About Us</div>
+                            <div class="feature-text">Find out more petal & pearl team and how this journey started.</div>
+                            <a href="about-us.html" class="know-more">Know more</a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Payment methods row -->
+                <div class="copyright">
+
+                    <p>&copy; 2025 petal & pearl Pharmacy. All Rights Reserved.</p>
+                </div>
+                <div class="payment-row">
+
+                    <img src="images/icons/card.png" alt="Visa" class="payment-icon" id="visa">
+                    <img src="images/icons/logo.png" alt="Mastercard" class="payment-icon" id="mastercard">
+                    <img src="images/icons/payment-method.png" alt="PayPal" class="payment-icon" id="paypal">
+                </div>
+
+
+
+
+            </div>
+
+            <!-- Right side: Navigation elements -->
+            <div class="footer-right" style="text-align: left;">
+
+                <div class="links-section">
+                    <h3 class="section-title2">
+                        <a href="helpcenter.html" class="footer-link" style="font-size: 22px; padding: 0;">Help Center</a>
+                    </h3>
+                </div>
+
+                <!-- My Account -->
+                <div class="links-section">
+                    <h3 class="section-title2">
+                        <a href="profiledashboard.html" class="footer-link" style="font-size: 22px; padding: 0;">My
+                            Account</a>
+                    </h3>
+                </div>
+                <!-- About us and Contact us (not as links) -->
+
+
+                <!-- Links grid -->
+                <div class="links-grid">
+                    <a href="fqas.html" class="footer-link">FQAs</a>
+                    <a href="privacy_policy.html" class="footer-link">Privacy Policy</a>
+                    <a href="shipping_policy.html" class="footer-link">Shopping Policy</a>
+                    <a href="terms_conditions.html" class="footer-link">Terms & Conditions</a>
+                    <a href="delivery-return.html" class="footer-link">Delivery & Return Policy</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="links-section">
+                    <h3 class="section-title1">Meet petal & pearl</h3>
+                    <div class="social-row">
+                        <div class="social-icon" id="instagram">
+                            <a href="https://www.instagram.com/petal & pearl_official_page/" target="_blank">
+                                <img src="images/footericons/instagram.svg">
+                            </a>
+                        </div>
+                        <div class="social-icon" id="facebook">
+                            <a href="https://www.facebook.com/profile.php?id=100090962319319" target="_blank">
+                                <img src="images/footericons/facebook.svg">
+                            </a>
+                        </div>
+                        <div class="social-icon" id="tiktok">
+                            <a href="https://www.tiktok.com/" target="_blank">
+                                <img src="images/footericons/tiktok.svg">
+                            </a>
+                        </div>
+
+                        <div class="social-icon" id="youtube">
+                            <a href="https://www.youtube.com/" target="_blank">
+                                <img src="images/footericons/youtube.svg">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+</div>
+
+    <script src="js/productss.js">
+     
+    </script>
+</body>
+</html>

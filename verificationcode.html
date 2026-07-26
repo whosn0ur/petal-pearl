@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verification Code</title>
+
+    <link rel="icon" href="images/icons/icon.png" type="image/png">
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #F8F4F1;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      .verification-container {
+        margin-top: 80px;
+        margin-bottom: 80px;
+        width: 400px;
+        background: #FFFFFF;
+        border: 1px solid #E7DBD2;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 6px 18px rgba(101, 24, 38, 0.08);
+        text-align: center;
+      }
+
+      .verification-container h1 {
+        margin-bottom: 20px;
+        font-size: 28px;
+        color: #651826;
+      }
+
+      .verification-container p {
+        margin-bottom: 20px;
+        color: #4A4A4A;
+      }
+
+      .code-inputs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .code-inputs input {
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        background: #FFFFFF;
+        border: 1px solid #E7DBD2;
+        border-radius: 8px;
+        outline: none;
+      }
+
+      .code-inputs input:focus {
+        background: #FFFFFF;
+        border-color: #651826;
+        box-shadow: 0 0 0 3px rgba(101, 24, 38, 0.12);
+      }
+
+      .password-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #E7DBD2;
+      }
+
+      .password-section h2 {
+        font-size: 20px;
+        color: #651826;
+        margin-bottom: 15px;
+      }
+
+      .input-box {
+        position: relative;
+        margin: 15px 0;
+      }
+
+      .input-box input {
+        width: 100%;
+        padding: 12px 20px;
+        background: #FFFFFF;
+        border-radius: 8px;
+        border: 1px solid #E7DBD2;
+        outline: none;
+        font-size: 16px;
+      }
+
+      .input-box input:focus {
+        background: #FFFFFF;
+        border-color: #651826;
+        box-shadow: 0 0 0 3px rgba(101, 24, 38, 0.12);
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #4A4A4A;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 12px;
+        background: #651826;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+
+      .btn:hover {
+    background: #4d121d;
+}
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      .back-link {
+        display: block;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #651826;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main content area -->
+    <div class="main-content">
+      <div class="verification-container">
+        <h1>Verification Code</h1>
+        <p>Please enter the 6-digit code sent to your email</p>
+        <form id="verificationForm">
+          <div class="code-inputs">
+            <input type="text" maxlength="1" />
+            <input type="text" maxlength="1" />
+            <input type="text" maxlength="1" />
+            <input type="text" maxlength="1" />
+            <input type="text" maxlength="1" />
+            <input type="text" maxlength="1" />
+          </div>
+
+          <div class="password-section">
+            <h2>Set New Password</h2>
+            <div class="input-box">
+              <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter new password"
+              />
+              <i class="bx bx-hide toggle-password" id="togglePassword"></i>
+            </div>
+            <div class="input-box">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+              />
+              <i
+                class="bx bx-hide toggle-password"
+                id="toggleConfirmPassword"
+              ></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="verifyBtn">
+            Reset Password
+          </button>
+          <a href="forgetpasswordpage.html" class="back-link"
+            >Back to Forgot Password</a
+          >
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      import showFunToast from "js/toast.js";
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const inputs = document.querySelectorAll(".code-inputs input");
+        const form = document.getElementById("verificationForm");
+        const verifyBtn = document.getElementById("verifyBtn");
+        const newPassword = document.getElementById("newPassword");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const togglePassword = document.getElementById("togglePassword");
+        const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+        const passwordSection = document.querySelector(".password-section");
+        const backLink = document.querySelector(".back-link");
+
+        // Check if this is a registration verification
+        const urlParams = new URLSearchParams(window.location.search);
+        const isRegistration = urlParams.get('type') === 'registration';
+
+        // Show/hide password section based on verification type
+        if (isRegistration) {
+          passwordSection.style.display = 'none';
+          verifyBtn.textContent = 'Verify Email';
+          backLink.href = '/';
+        }
+
+        // Handle input
+        inputs.forEach((input, index) => {
+          // Auto-focus next input
+          input.addEventListener("input", function () {
+            if (this.value.length === 1) {
+              if (index < inputs.length - 1) {
+                inputs[index + 1].focus();
+              }
+            }
+          });
+
+          // Handle backspace
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Backspace" && !this.value && index > 0) {
+              inputs[index - 1].focus();
+            }
+          });
+
+          // Handle paste
+          input.addEventListener("paste", function (e) {
+            e.preventDefault();
+            const pastedData = e.clipboardData.getData("text").slice(0, 6);
+            if (/^[A-Z]+$/.test(pastedData)) {
+              pastedData.split("").forEach((digit, i) => {
+                if (inputs[i]) {
+                  inputs[i].value = digit;
+                  if (i < inputs.length - 1) {
+                    inputs[i + 1].focus();
+                  }
+                }
+              });
+            }
+          });
+        });
+
+        // Toggle password visibility
+        if (togglePassword && newPassword) {
+          togglePassword.addEventListener("click", function () {
+            const type = newPassword.getAttribute("type") === "password" ? "text" : "password";
+            newPassword.setAttribute("type", type);
+            this.classList.toggle("bx-hide");
+            this.classList.toggle("bx-show");
+          });
+        }
+
+        if (toggleConfirmPassword && confirmPassword) {
+          toggleConfirmPassword.addEventListener("click", function () {
+            const type = confirmPassword.getAttribute("type") === "password" ? "text" : "password";
+            confirmPassword.setAttribute("type", type);
+            this.classList.toggle("bx-hide");
+            this.classList.toggle("bx-show");
+          });
+        }
+
+        // Handle form submission
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const code = Array.from(inputs).map((input) => input.value).join("");
+
+          if (code.length !== 6) {
+            showFunToast("❗ Please enter all 6 digits", "red");
+            return;
+          }
+
+          if (isRegistration) {
+            // Handle registration verification
+            const userId = localStorage.getItem('pendingVerificationUserId');
+            if (!userId) {
+              showFunToast("❗ Session expired. Please register again.", "red");
+              setTimeout(() => {
+                window.location.href = "/";
+              }, 2000);
+              return;
+            }
+
+            try {
+              const response = await fetch("http://localhost:3000/api/auth/verify-code", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ code, userId }),
+              });
+
+              const data = await response.json();
+
+              if (response.ok) {
+                showFunToast("✅ Email verified successfully!", "#651826");
+                localStorage.removeItem('pendingVerificationUserId');
+                setTimeout(() => {
+                  window.location.href = "/";
+                }, 1000);
+              } else {
+                showFunToast(data.message || "❗ Invalid code", "red");
+              }
+            } catch (error) {
+              showFunToast("❗ Server error. Please try again later.", "red");
+            }
+          } else {
+            // Handle password reset verification
+            const password = newPassword.value;
+            const confirmPass = confirmPassword.value;
+
+            if (password.length < 6) {
+              showFunToast("❗ Password must be at least 6 characters long", "red");
+              return;
+            }
+
+            if (password !== confirmPass) {
+              showFunToast("❗ Passwords do not match", "red");
+              return;
+            }
+
+            try {
+              const response = await fetch("http://localhost:3000/api/auth/reset-password", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  code,
+                  newPassword: password,
+                }),
+              });
+
+              const data = await response.json();
+              if (response.ok) {
+                showFunToast("✅ Password reset successfully!", "#651826");
+                setTimeout(() => {
+                  window.location.href = "/?showLogin=1";
+                }, 1000);
+              } else {
+                showFunToast(data.message || "❗ Invalid code", "red");
+              }
+            } catch (error) {
+              showFunToast("❗ Server error. Please try again later.", "red");
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

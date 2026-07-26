@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petal & Pearl – Backend Content</title>
+    <link rel="icon" href="images/icons/icon.png" type="image/png">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --rose: #651826;
+            --blush: #D8C5B8;
+            --cream: #F8F4F1;
+            --text: #1A1A1A;
+            --muted: #7A6E68;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── Header ─── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--cream);
+            border-bottom: 1px solid var(--blush);
+            padding: 15px 32px;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        .logo img { height: 44px; }
+
+        /* ─── Main content ─── */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 60px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--blush);
+            border-radius: 20px;
+            padding: 60px 48px;
+            max-width: 640px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(101,24,38,0.08);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-ring {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #F8EEE5, #EDD5C5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: var(--rose);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FDF6F2;
+            border: 1px solid #E8D5C8;
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 0.82rem;
+            color: var(--rose);
+            font-weight: 500;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blush);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #F2EBE5;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li:last-child { border-bottom: none; }
+
+        .feature-list .check {
+            width: 22px;
+            height: 22px;
+            background: var(--rose);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .feature-list .check i { color: white; font-size: 12px; }
+
+        .feature-list .label { font-weight: 600; color: var(--text); }
+        .feature-list .desc  { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--rose);
+            color: white;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-primary:hover { background: #4d121d; transform: translateY(-1px); }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--rose);
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 50px;
+            border: 1.5px solid var(--rose);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .btn-ghost:hover { background: var(--rose); color: white; transform: translateY(-1px); }
+
+        /* ─── Progress bar ─── */
+        .progress-section { margin-bottom: 36px; }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #EDE4DC;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #C4A08A, var(--rose));
+            border-radius: 10px;
+            width: 65%;
+            animation: grow 1.4s ease both 0.4s;
+        }
+
+        @keyframes grow {
+            from { width: 0; }
+            to   { width: 65%; }
+        }
+
+        /* ─── Footer ─── */
+        footer {
+            background: var(--blush);
+            padding: 18px 32px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--rose);
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <a href="index.html">
+            <img src="images/icons/logo.png" alt="Petal & Pearl Logo" />
+        </a>
+    </div>
+    <a href="index.html" style="display:flex;align-items:center;gap:6px;color:var(--rose);text-decoration:none;font-size:0.9rem;font-weight:500;">
+        <i class='bx bx-arrow-back'></i> Back to Store
+    </a>
+</header>
+
+<main>
+    <div class="card">
+        <div class="icon-ring">🌸</div>
+
+        <p class="section-label">Phase 1 – Frontend Demo</p>
+        <h1>Backend Integration<br>in Progress</h1>
+
+        <p class="subtitle">
+            This section connects to our backend services. The frontend for this feature is fully designed and ready — backend integration is planned for Phase 2.
+        </p>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-label">
+                <span>Development Progress</span>
+                <span>65%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="badge-row">
+            <span class="badge"><i class='bx bx-check'></i> UI Complete</span>
+            <span class="badge"><i class='bx bx-check'></i> Routes Defined</span>
+            <span class="badge"><i class='bx bx-time'></i> API Pending</span>
+            <span class="badge"><i class='bx bx-time'></i> DB Models Ready</span>
+        </div>
+
+        <p class="section-label">What's coming in Phase 2</p>
+
+        <ul class="feature-list">
+            <li>
+                <span class="check"><i class='bx bxs-check-circle'></i></span>
+                <div>
+                    <div class="label">User Authentication</div>
+                    <div class="desc">Secure login, registration, and session management via JWT</div>
+                </div>
+            </li>
+            <li>
+                <span class="check"><i class='bx bxs-check-circle'></i></span>
+                <div>
+                    <div class="label">Product Management</div>
+                    <div class="desc">Dynamic product catalog fetched from MongoDB with full CRUD</div>
+                </div>
+            </li>
+            <li>
+                <span class="check"><i class='bx bxs-check-circle'></i></span>
+                <div>
+                    <div class="label">Orders & Checkout</div>
+                    <div class="desc">Complete order lifecycle from cart to confirmation and tracking</div>
+                </div>
+            </li>
+            <li>
+                <span class="check"><i class='bx bxs-check-circle'></i></span>
+                <div>
+                    <div class="label">Admin Dashboard</div>
+                    <div class="desc">Full product, user, and order management for administrators</div>
+                </div>
+            </li>
+        </ul>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn-primary">
+                <i class='bx bx-home'></i> Go to Home
+            </a>
+            <a href="contact.html" class="btn-ghost">
+                <i class='bx bx-envelope'></i> Contact Us
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Petal & Pearl Cosmetics &amp; Skin Care. All Rights Reserved.
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>contact us</title>
+     <link rel="icon" href="images/icons/icon.png" type="image/png">
+    <style>
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f5d5cb;
+            padding: 15px 32px;
+            color: white;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+            width: 100%;
+            position: fixed;
+            /*3lshan lma a scroll ynzl elheader maaya*/
+            box-sizing: border-box;
+
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .search-bar {
+            display: flex;
+            background-color: white;
+            padding: 13px 12px;
+            border-radius: 50px;
+            align-items: center;
+            width: 100%;
+            max-width: 640px;
+            position: relative;
+            z-index: 999;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            color: black;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+            margin-left: 15px;
+        }
+
+        .search-bar button {
+            background-color: #f5d5cb;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .search-bar button img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+
+        .result-box {
+            display: none;
+            /*hidden by default*/
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .result-box ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .result-box ul li {
+            color: black;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .result-box ul li:hover {
+            background-color: #f5f5f5;
+        }
+
+        .icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .icons img {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+
+        /* -----Promo bar----- */
+        .promo-bar {
+            position: fixed;
+            top: 75px;
+            left: 0;
+            width: 100%;
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 2px 0;
+            font-size: 13px;
+            z-index: 1000;
+        }
+
+        .promo-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .promo-bar a:hover {
+            text-decoration: underline;
+        }
+
+
+        .shop-now-btn {
+            display: inline-block;
+            background-color: black;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .shop-now-btn:hover {
+
+
+            text-decoration: underline !important;
+        }
+
+        /*-----SIDEBAR----- */
+        .menu-button {
+            background: none;
+            border: none;
+            font-size: 21px;
+            cursor: pointer;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            z-index: 1002;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 102px;
+            left: -340px;
+            /* Change from -250px to -340px to fully hide it */
+            width: 303px;
+            height: calc(100% - 102px);
+            background-color: white;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: left 0.4s ease;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #333;
+            padding: 0 10px 15px;
+            border-bottom: 1px solid #eee;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        .sidebar-category-label {
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+            color: black;
+            font-size: 14px;
+        }
+
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-category {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+            position: relative;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            margin: 7px 23px;
+            border: 1px solid #ebebeb;
+        }
+
+        .sidebar.active .sidebar-category {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .sidebar-category-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-category-icon img {
+            width: 40px;
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-category:hover {
+            background-color: #f0f0f0;
+            /* Slightly darker on hover */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+            /*  transition the shadow */
+        }
+
+
+
+        .sidebar-category:hover .sidebar-category-icon {
+            background-color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(245, 213, 203, 0.5);
+        }
+
+        .sidebar-category:hover .sidebar-category-icon img {
+            transform: scale(1.1);
+        }
+
+        /* Animation for categories */
+        .sidebar.active .sidebar-category:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(5) {
+            transition-delay: 0.5s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(6) {
+            transition-delay: 0.6s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(7) {
+            transition-delay: 0.7s;
+        }
+
+        .sidebar.active .sidebar-category:nth-child(8) {
+            transition-delay: 0.8s;
+        }
+
+
+
+        /*-----OVERLAY----- */
+        .overlay {
+            position: fixed;
+            top: 100px;
+            /*dont include the header*/
+            left: 0;
+            width: 100%;
+            height: calc(100% - 100px);
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            /* dont include sidebar */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        .sidebar-category.active .sidebar-category-icon {
+            background-color: #f5d5cb;
+        }
+
+
+        .main-content {
+            padding-top: 95px;
+            transition: filter 0.3s ease;
+        }
+
+        .main-content h1 {
+            font-size: 29px;
+        }
+
+        .main-content.darkened {
+            filter: brightness(0.5);
+
+        }
+
+        /*----FOOTER----*/
+        .footer {
+            background-color: #f5d5cb;
+            color: black;
+            padding: 10px;
+            text-align: center;
+            transition: filter 0.3s ease;
+
+
+        }
+
+        .footer.darkened {
+            filter: brightness(0.5);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px 15px;
+
+        }
+
+        .footer hr {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        .footer-section {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .footer-column p {
+            font-size: 15px;
+
+        }
+
+        .footer-column p .line-break {
+            display: block;
+        }
+
+        .quick-links-h2 {
+            font-size: 15px;
+
+        }
+
+        .quick-links a {
+            color: black;
+            text-decoration: none;
+            margin: 0 9px;
+            font-size: 15px;
+        }
+
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+
+        .about-petal & pearl-h2 {
+            font-size: 14px;
+
+        }
+
+        .about-petal & pearl-p {
+            font-size: 16px;
+        }
+
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icons a:hover {
+            text-decoration: underline;
+            transform: scale(1.1);
+        }
+
+        .social-icons img {
+            width: 16px;
+            height: 16px;
+        }
+
+
+        .white-background {
+            background-color: white;
+            padding: 14px;
+            text-align: center;
+            color: black;
+            transition: filter 0.3s ease;
+        }
+
+        .white-background.darkened {
+            filter: brightness(0.5);
+        }
+
+        .payment-icons {
+            margin-top: 10px;
+        }
+
+        .payment-icons a {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .payment-icons img {
+            width: 30px;
+        }
+
+        .white-background-p {
+            font-size: 15px;
+        }
+
+        .container input[type="text"],
+        .input-group input {
+            width: 300px;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+
+        .contact {
+            text-align: center;
+            padding-top: 110px;
+            margin-top: 60px;
+            font-size: 38px;
+
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
+
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+
+        }
+
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .input-group input {
+            width: 326px;
+
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+
+        textarea {
+            width: 685px;
+            height: 200px;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: none;
+            margin-bottom: 10px;
+        }
+
+        button {
+
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--Header mn file el components-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" rel="stylesheet" />
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<link rel="stylesheet" href="css/styles.css" />
+
+<header class="header">
+  <div class="header-icons">
+    <button class="menu-button" id="menuToggle">☰</button>
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/icons/logo.png" alt=" Logo" />
+      </a>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <div class="row">
+      <input type="text" id="input-box" placeholder="Search products, brands..." autocomplete="off" />
+      <button id="search-button">
+        <img src="images/icons/search-icon-png-5.png" alt="Search" />
+      </button>
+    </div>
+    <div class="result-box" id="result-box">
+      <ul id="suggestions-list"></ul>
+    </div>
+  </div>
+
+  <div class="icons">
+    
+      <a href="backend-content.html" onclick="document.getElementById('loginOverlay').style.display = 'flex'; return false;">
+        <img src="images/icons/image_processing20220801-17461-1xx7wx4.png" alt="Wishlist" title="favourites" />
+      </a>
+    
+    
+
+    <a href="cart.html" target="_self">
+      <img src="images/icons/shopping-cart-icon-transparent-25.png" alt="Cart" title="cart" />
+      <span id="cartCount" class="cart-count">0</span>
+    </a>
+    
+      <a href="javascript:void(0)" onclick="document.getElementById(\'loginOverlay\').style.display=\'flex\'; return false;">
+        <i class="fa-regular fa-user" style="font-size: 24px; color: #000"></i>
+      </a>
+      
+      
+  </div>
+</header>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="container" id="container">
+    <div class="form-container signin-container">
+      <form id="signInForm">
+        <h1>Login</h1>
+        <div class="input-box">
+          <input type="email" id="loginEmail" name="email" placeholder="Email" />
+          <i class="bx bxs-user"></i>
+        </div>
+        <div class="input-box">
+          <input type="password" id="loginPassword" name="password" placeholder="Password" />
+          <i class="bx bxs-lock-alt"></i>
+          <i class="bx bx-hide" id="loginTogglePassword" style="
+              position: absolute;
+              right: 50px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+            "></i>
+        </div>
+        <div class="forgot-link">
+          <a href="forgetpasswordpage.html">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <div style="text-align: center; margin: 20px 0 5px 0;">
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+            <span style="display: inline-block; margin: 0 10px; font-size: 18px; font-weight: 600; color: #333;">or</span>
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+        </div>
+        <div class="social-icons">
+          <a href="backend-content.html" id="googleSignInBtn"><i class="bx bxl-google"></i> Continue with Google</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="form-container signup-container">
+      <form id="registerForm">
+        <input type="hidden" name="formType" value="register" />
+        <h1>Registration</h1>
+        <div class="input-box">
+          <input type="text" id="registerUsername" name="registerUsername" placeholder="Username" />
+          <i class="bx bxs-user"></i>
+        </div>
+        <div class="input-box">
+          <input type="email" id="registerEmail" name="registerEmail" placeholder="Email" />
+          <i class="bx bxs-envelope"></i>
+        </div>
+        <div class="input-box">
+          <input type="password" id="registerPassword" name="registerPassword" placeholder="Password" />
+          <i class="bx bxs-lock-alt"></i>
+          <i class="bx bx-hide" id="registerTogglePassword" style="
+              position: absolute;
+              right: 50px;
+              top: 50%;
+              transform: translateY(-50%);
+              cursor: pointer;
+            "></i>
+        </div>
+        <button type="submit" class="btn">Register</button>
+        <div style="text-align: center; margin: 20px 0 5px 0;">
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+            <span style="display: inline-block; margin: 0 10px; font-size: 18px; font-weight: 600; color: #333;">or</span>
+            <span style="display: inline-block; width: 100px; height: 1px; background: #ccc; vertical-align: middle;"></span>
+        </div>
+        <div class="social-icons">
+          <a href="backend-content.html" id="googleSignUpBtn"><i class="bx bxl-google"></i> Continue with Google</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="toggle-container">
+      <div class="toggle-panel toggle-left">
+        <h1>Hello, Welcome!</h1>
+        <p>Don't have an account?</p>
+        <button class="btn" id="register">Register</button>
+      </div>
+
+      <div class="toggle-panel toggle-right">
+        <h1>Welcome Back!</h1>
+        <p>Already have an account?</p>
+        <button class="btn" id="login">Login</button>
+      </div>
+    </div>
+
+    <span class="close-overlay" id="closeOverlay">&times;</span>
+  </div>
+</div>
+
+<!-- Promo Bar -->
+<div class="promo-bar">
+  <div class="promo-content">
+    <div class="promo-text">
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+     
+    </div>
+    <div class="promo-text">
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Sale Up To 50% On Selected Items &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      
+
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar and Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<nav class="sidebar" id="sidebar">
+  <h2>SHOP BY CATEGORY</h2>
+  <a href="bathandbody.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/1.png" alt="bath&body" />
+      </div>
+      <span class="sidebar-category-label">Bath & Body</span>
+    </div>
+  </a>
+
+  <a href="makeup.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/11.png" alt="makeup" />
+      </div>
+      <span class="sidebar-category-label">Makeup</span>
+    </div>
+  </a>
+
+  <a href="perfumes.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/perfume.png" alt="perfumes" />
+      </div>
+      <span class="sidebar-category-label">Perfumes</span>
+    </div>
+  </a>
+
+  <a href="skincare.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/skincare.png" alt="skin care" />
+      </div>
+      <span class="sidebar-category-label">Skin Care</span>
+    </div>
+  </a>
+
+  <a href="hair.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/hair.png" alt="haircare" />
+      </div>
+      <span class="sidebar-category-label">Hair Care</span>
+    </div>
+  </a>
+
+  <a href="forhim.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/man.png" alt="men" />
+      </div>
+      <span class="sidebar-category-label">For Him</span>
+    </div>
+  </a>
+
+  <a href="onsale.html" class="sidebar-link">
+    <div class="sidebar-category">
+      <div class="sidebar-category-icon">
+        <img src="images/icons/sale2.png" alt="on Sale" />
+      </div>
+      <span class="sidebar-category-label">On Sale</span>
+    </div>
+  </a>
+</nav>
+
+<script type="module">
+  import showFunToast from "js/toast.js";
+
+  // Function to update cart count
+  async function updateCartCount() {
+    try {
+      const response = await fetch('/api/cart/items', {
+        credentials: 'include'
+      });
+      if (!response.ok) throw new Error('Failed to fetch cart items');
+      const cartItems = await response.json();
+      
+      // Calculate total count by summing quantities from all items in all carts
+      const totalCount = cartItems.reduce((acc, cart) => {
+        if (!cart || !Array.isArray(cart.items)) return acc;
+        return acc + cart.items.reduce((sum, item) => {
+          return sum + (Number(item.quantity) || 0);
+        }, 0);
+      }, 0);
+      
+      const cartCountElement = document.getElementById('cartCount');
+      if (cartCountElement) {
+        cartCountElement.textContent = totalCount.toString();
+      }
+    } catch (error) {
+      console.error('Error updating cart count:', error);
+      const cartCountElement = document.getElementById('cartCount');
+      if (cartCountElement) {
+        cartCountElement.textContent = '0';
+      }
+    }
+  }
+
+  // Initialize cart count when page loads
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+
+  // Update cart count every 5 seconds to keep it in sync
+  setInterval(updateCartCount, 5000);
+
+  //login functions
+  document.addEventListener("DOMContentLoaded", function () {
+    // Get DOM elements
+    const loginOverlay = document.getElementById("loginOverlay");
+    const container = document.getElementById("container");
+    const registerBtn = document.getElementById("register");
+    const loginBtn = document.getElementById("login");
+    const loginForm = document.getElementById("signInForm");
+    const registerForm = document.getElementById("registerForm");
+    const closeOverlayBtn = document.getElementById("closeOverlay");
+    
+    if (closeOverlayBtn) {
+      closeOverlayBtn.addEventListener("click", function () {
+        if (loginOverlay) loginOverlay.style.display = "none";
+      });
+    }
+    if (loginOverlay) {
+      loginOverlay.addEventListener("click", function (e) {
+        if (e.target === loginOverlay) {
+          loginOverlay.style.display = "none";
+        }
+      });
+    }
+
+    // Check URL parameters for showLogin
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("showLogin") === "true") {
+      loginOverlay.style.display = "flex";
+      // Remove the parameter from URL without refreshing
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    if (urlParams.get("authError") === "true") {
+      loginOverlay.style.display = "flex";
+      showFunToast("You need to login first!", "error");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // Get login icon from header - check if it exists first
+    const profileLink = document.querySelector('.icons a[href="index.html"]');
+
+    // Only proceed if elements exist (not all pages may have the login overlay)
+    if (!loginOverlay || !profileLink) {
+      return; // Exit if essential elements don't exist on this page
+    }
+
+    // Create toast notification element
+    const toastNotification = document.createElement("div");
+    toastNotification.className = "toast-notification";
+    document.body.appendChild(toastNotification);
+
+    // Show toast function
+    function showToast(message) {
+      toastNotification.textContent = message;
+      toastNotification.classList.add("show");
+      setTimeout(function () {
+        toastNotification.classList.remove("show");
+      }, 3000);
+    }
+
+    // Show login overlay when profile icon is clicked
+    profileLink.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const isLoggedIn = localStorage.getItem("loggedIn") === "true";
+      const userRole = localStorage.getItem("userRole");
+
+      if (isLoggedIn) {
+        if (userRole === "admin") {
+          window.location.href = "dashboard";
+        } else {
+          window.location.href = "profiledashboard";
+        }
+      } else {
+        loginOverlay.style.display = "flex";
+      }
+    });
+
+    // Close overlay when X is clicked
+    
+
+    // Close overlay when clicking outside the form
+    loginOverlay.addEventListener("click", function (e) {
+      if (e.target === loginOverlay) {
+        loginOverlay.style.display = "none";
+      }
+    });
+
+    // Toggle between login and registration forms
+    if (registerBtn) {
+      registerBtn.addEventListener("click", function () {
+        container.classList.add("active");
+      });
+    }
+
+    if (loginBtn) {
+      loginBtn.addEventListener("click", function () {
+        container.classList.remove("active");
+      });
+    }
+
+    // Password toggle functionality
+    const loginTogglePassword = document.getElementById("loginTogglePassword");
+    const registerTogglePassword = document.getElementById(
+      "registerTogglePassword"
+    );
+    const loginPassword = document.getElementById("loginPassword");
+    const registerPassword = document.getElementById("registerPassword");
+
+    // Toggle login password visibility
+    if (loginTogglePassword && loginPassword) {
+      loginTogglePassword.addEventListener("click", function () {
+        const type =
+          loginPassword.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        loginPassword.setAttribute("type", type);
+        this.classList.toggle("bx-hide");
+        this.classList.toggle("bx-show");
+      });
+    }
+
+    // Toggle register password visibility
+    if (registerTogglePassword && registerPassword) {
+      registerTogglePassword.addEventListener("click", function () {
+        const type =
+          registerPassword.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        registerPassword.setAttribute("type", type);
+        this.classList.toggle("bx-hide");
+        this.classList.toggle("bx-show");
+      });
+    }
+
+    // Email validation function
+    function validateEmail(email) {
+      return /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email);
+    }
+
+    // Login form submission
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      // Validation
+      if (!email || !validateEmail(email)) {
+        showFunToast("📧 Please enter a valid email address.", "red");
+        return;
+      }
+
+      if (!password || password.length < 6) {
+        showFunToast(
+          "🔒 Please enter a valid password (6+ characters).",
+          "red"
+        );
+        return;
+      }
+
+      const formData = {
+        email,
+        password,
+      };
+
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showFunToast(data.message || "✅ Signed in successfully!", "#f5d5cb");
+          setTimeout(() => {
+            if (data.user.role === "admin") {
+              window.location.href = `/dashboard/${data.user.id}`;
+            } else {
+              window.location.href = `/`;
+            }
+          }, 1000);
+        } else {
+          showFunToast(data.message || "❗ Invalid email or password.", "red");
+        }
+      } catch (error) {
+        showFunToast(error.message || "❗ Something went wrong.", "red");
+      }
+    });
+
+    // Register form submission
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("registerUsername").value.trim();
+      const email = document.getElementById("registerEmail").value.trim();
+      const password = document.getElementById("registerPassword").value;
+
+      // Validation checks
+      if (name === "") {
+        showFunToast("❗ Please enter your username.", "red");
+        return;
+      }
+      if (name.length < 3) {
+        showFunToast("👶 Too tiny! Username needs 3+ characters.", "red");
+        return;
+      }
+      if (name.length > 50) {
+        showFunToast(
+          "📏 Whoa! Username's way too long. Keep it under 50 characters!",
+          "red"
+        );
+        return;
+      }
+      if (email === "" || !validateEmail(email)) {
+        showFunToast("📧 Please enter a valid email address.", "red");
+        return;
+      }
+      if (password.length < 6) {
+        showFunToast("🔒 Password must be at least 6 characters long.", "red");
+        return;
+      }
+
+      const formData = {
+        name,
+        email,
+        password,
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/auth/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showFunToast(data.message || "✅ Registration successful! Please check your email for verification code.", "#f5d5cb");
+          // Store userId in localStorage for verification page
+          localStorage.setItem('pendingVerificationUserId', data.userId);
+          setTimeout(() => {
+            window.location.href = "/verificationcode?type=registration";
+          }, 1000);
+        } else {
+          showFunToast(data.message || "❗ An error occurred.", "red");
+        }
+      } catch (error) {
+        showFunToast(error.message || "❗ An error occurred.", "red");
+      }
+    });
+  });
+
+  // Search functionality
+  const inputBox = document.getElementById("input-box");
+  const resultBox = document.getElementById("result-box");
+  const suggestionsList = document.getElementById("suggestions-list");
+  const searchButton = document.getElementById("search-button");
+  
+  let searchTimeout;
+  let currentSearchResults = [];
+
+  async function performSearch(query) {
+    if (!query.trim()) {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/products/search?query=${encodeURIComponent(query)}`);
+      const results = await response.json();
+
+      currentSearchResults = results;
+      displaySearchResults(results);
+    } catch (error) {
+      console.error('Search error:', error);
+      showFunToast('Error performing search', 'error');
+    }
+  }
+
+  function displaySearchResults(results) {
+    suggestionsList.innerHTML = '';
+    
+    if (results.length === 0) {
+      suggestionsList.innerHTML = '<li class="no-results">No results found</li>';
+      resultBox.style.display = "block";
+      return;
+    }
+
+    results.forEach(result => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div class="search-result-item">
+          <img src="${result.image}" alt="${result.name}" class="search-result-image">
+          <div class="search-result-info">
+            <div class="search-result-name">${result.name}</div>
+            <div class="search-result-brand">${result.brand}</div>
+            <div class="search-result-price">EGP ${result.price}</div>
+          </div>
+        </div>
+      `;
+      
+      li.addEventListener('click', () => {
+        window.location.href = `/productpage?id=${result.id}`;
+      });
+      
+      suggestionsList.appendChild(li);
+    });
+
+    resultBox.style.display = "block";
+  }
+
+  inputBox.addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    const query = e.target.value.trim();
+    
+    if (query.length >= 2) {
+      searchTimeout = setTimeout(() => {
+        performSearch(query);
+      }, 300);
+    } else {
+      resultBox.style.display = "none";
+    }
+  });
+
+  searchButton.addEventListener('click', () => {
+    const query = inputBox.value.trim();
+    if (query) {
+      performSearch(query);
+    }
+  });
+
+  inputBox.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      const query = inputBox.value.trim();
+      if (query) {
+        performSearch(query);
+      }
+    }
+  });
+
+  // Close search results when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-bar')) {
+      resultBox.style.display = "none";
+    }
+  });
+
+
+// Google Sign In
+document.getElementById("googleSignInBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.location.href = "/api/auth/google";
+});
+document.getElementById("googleSignUpBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.location.href = "/api/auth/google";
+});
+
+</script>
+
+<style>
+  .search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .promo-bar {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: black;
+    color: white;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .promo-content {
+    display: inline-flex;
+    animation: scroll 30s linear infinite;
+  }
+
+  .promo-text {
+    display: inline-block;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .result-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 8px;
+    z-index: 1000;
+    display: none;
+  }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .search-result-item:hover {
+    background-color: #f5f5f5;
+  }
+
+  .search-result-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 4px;
+    margin-right: 12px;
+    padding: 5px;
+  }
+
+  .search-result-info {
+    flex: 1;
+  }
+
+  .search-result-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .search-result-brand {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 4px;
+  }
+
+  .search-result-price {
+    font-weight: 600;
+    color: #e44d26;
+  }
+
+  .no-results {
+    padding: 16px;
+    text-align: center;
+    color: #666;
+  }
+
+  #suggestions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  #suggestions-list li {
+    border-bottom: 1px solid #eee;
+  }
+
+  #suggestions-list li:last-child {
+    border-bottom: none;
+  }
+
+  .admin-dashboard-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  .icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .icons img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #e44d26;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+</style>
+
+        <h1 class="contact">
+            Contact Us
+
+        </h1>
+
+        <br>
+        <div class="container">
+            <div class="input-group">
+                <input type="text" placeholder="Your name">
+                <input type="text" placeholder="Your email">
+            </div>
+            <textarea placeholder="Your message"></textarea><br>
+            <button>Send message</button><br><br>
+        </div>
+
+
+
+
+        <br><br><br>
+        <hr>
+
+        <!--Footer mn el components-->
+        <footer>
+    <link rel="stylesheet" href="css/styles.css">
+    <div class="footer-container">
+        <h2></h2>
+
+        <div class="footer-layout">
+            <!-- Left side: Feature boxes -->
+            <div class="footer-left" style="text-align: left;">
+                <div class="feature-grid">
+                    <!-- Feature 1: Egypt Deliveries -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/worldwide_1_1.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Egypt Deliveries</div>
+                            <div class="feature-text">Free and fast shipping for orders above EGP 6,940.00.</div>
+                            <a href="helpcenter.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Customer Care -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/customer_2.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Customer Care</div>
+                            <div class="feature-text">A team of pharmacists and beauty experts offers you guidance via
+                                website, blog, email and social media.</div>
+                            <a href="helpcenter.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Customer Reviews -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/star_2.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">Careers</div>
+                            <div class="feature-text">It's all about people. At petal & pearl, we value people above bureaucracy.</div>
+                            <a href="careers.html" class="know-more">Know more</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Genuine Products -->
+                    <div class="feature-item">
+                        <div class="icon-container">
+                            <div class="icon"><img src="images/footericons/genuine_1.svg"></div>
+                        </div>
+                        <div class="feature-content">
+                            <div class="feature-title">About Us</div>
+                            <div class="feature-text">Find out more petal & pearl team and how this journey started.</div>
+                            <a href="about-us.html" class="know-more">Know more</a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Payment methods row -->
+                <div class="copyright">
+
+                    <p>&copy; 2025 petal & pearl Pharmacy. All Rights Reserved.</p>
+                </div>
+                <div class="payment-row">
+
+                    <img src="images/icons/card.png" alt="Visa" class="payment-icon" id="visa">
+                    <img src="images/icons/logo.png" alt="Mastercard" class="payment-icon" id="mastercard">
+                    <img src="images/icons/payment-method.png" alt="PayPal" class="payment-icon" id="paypal">
+                </div>
+
+
+
+
+            </div>
+
+            <!-- Right side: Navigation elements -->
+            <div class="footer-right" style="text-align: left;">
+
+                <div class="links-section">
+                    <h3 class="section-title2">
+                        <a href="helpcenter.html" class="footer-link" style="font-size: 22px; padding: 0;">Help Center</a>
+                    </h3>
+                </div>
+
+                <!-- My Account -->
+                <div class="links-section">
+                    <h3 class="section-title2">
+                        <a href="profiledashboard.html" class="footer-link" style="font-size: 22px; padding: 0;">My
+                            Account</a>
+                    </h3>
+                </div>
+                <!-- About us and Contact us (not as links) -->
+
+
+                <!-- Links grid -->
+                <div class="links-grid">
+                    <a href="fqas.html" class="footer-link">FQAs</a>
+                    <a href="privacy_policy.html" class="footer-link">Privacy Policy</a>
+                    <a href="shipping_policy.html" class="footer-link">Shopping Policy</a>
+                    <a href="terms_conditions.html" class="footer-link">Terms & Conditions</a>
+                    <a href="delivery-return.html" class="footer-link">Delivery & Return Policy</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="links-section">
+                    <h3 class="section-title1">Meet petal & pearl</h3>
+                    <div class="social-row">
+                        <div class="social-icon" id="instagram">
+                            <a href="https://www.instagram.com/petal & pearl_official_page/" target="_blank">
+                                <img src="images/footericons/instagram.svg">
+                            </a>
+                        </div>
+                        <div class="social-icon" id="facebook">
+                            <a href="https://www.facebook.com/profile.php?id=100090962319319" target="_blank">
+                                <img src="images/footericons/facebook.svg">
+                            </a>
+                        </div>
+                        <div class="social-icon" id="tiktok">
+                            <a href="https://www.tiktok.com/" target="_blank">
+                                <img src="images/footericons/tiktok.svg">
+                            </a>
+                        </div>
+
+                        <div class="social-icon" id="youtube">
+                            <a href="https://www.youtube.com/" target="_blank">
+                                <img src="images/footericons/youtube.svg">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+</footer>
+
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Get DOM elements
+                    const menuToggle = document.getElementById('menuToggle');
+                    const sidebar = document.getElementById('sidebar');
+                    const overlay = document.getElementById('overlay');
+                    const sidebarCategories = document.querySelectorAll('.sidebar-category');
+
+                    // Toggle sidebar function
+                    function toggleSidebar() {
+                        sidebar.classList.toggle('active');
+                        // Only toggle the overlay, not the darkening effect
+                        overlay.classList.toggle('active');
+                    }
+
+                    // Event listeners
+                    menuToggle.addEventListener('click', toggleSidebar);
+                    overlay.addEventListener('click', toggleSidebar);
+
+                    // Make categories active on click
+                    sidebarCategories.forEach(category => {
+                        category.addEventListener('click', function () {
+                            // Remove active class from all categories
+                            sidebarCategories.forEach(cat => {
+                                cat.classList.remove('active');
+                            });
+
+                            // Add active class to clicked category
+                            this.classList.add('active');
+                        });
+                    });
+                });
+
+                /*search bar*/
+                const suggestions = [
+                    "Skin Care",
+                    "Hair Care",
+                    "Makeup",
+                    "Fragrance",
+                    "Body Lotion",
+                    "Sunscreen",
+                    "Lip Balm",
+                    "Face Serum",
+                    "Perfume"
+                ];
+
+                const inputBox = document.getElementById("input-box");
+                const resultBox = document.getElementById("result-box");
+                const suggestionsList = document.getElementById("suggestions-list");
+
+                inputBox.addEventListener("input", function () {
+                    const query = inputBox.value.trim().toLocaleLowerCase(); //get the input value
+                    suggestionsList.innerHTML = ""; // clear previous suggestions
+
+                    if (query === "") {
+                        resultBox.style.display = "none"; // hide the result box if input is empty
+                        return;
+                    }
+
+                    const filteredSuggestions = suggestions.filter(item =>
+                        item.toLocaleLowerCase().includes(query)
+                    );
+
+                    if (filteredSuggestions.length > 0) {
+                        filteredSuggestions.forEach(item => {
+                            const li = document.createElement("li");
+                            li.textContent = item;
+                            li.addEventListener("click", function () {
+                                inputBox.value = item; // fill the input box with the selected suggestion
+                                resultBox.style.display = "none"; // hide the result box
+                            });
+                            suggestionsList.appendChild(li);
+                        });
+
+                        resultBox.style.display = "block"; // show thee result box
+                    } else {
+                        resultBox.style.display = "none"; // hide the result if no matches
+                    }
+                });
+
+                //hide the result box when clicking outside
+                document.addEventListener("click", function (event) {
+                    if (!inputBox.contains(event.target) && !resultBox.contains(event.target)) {
+                        resultBox.style.display = "none";
+                    }
+                })
+            </script>
+</body>
+
+</html>
